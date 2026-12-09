@@ -18,9 +18,9 @@ function deviceRow(app, d) {
       <span class="meta"><b>${esc(d.name)}</b><small data-testid="viz-text-${d.id}">${detail}${d.paired && s.activeSource ? ' · ' + s.activeSource : ''}</small></span>`;
   } else if (d.type === 'switch') {
     main = `<span class="meta"><b>${esc(d.name)}</b><small>${d.buttonCount} buttons</small></span>
-      <span class="btns">${Array.from({ length: d.buttonCount }, (_, i) => `<button class="small" data-action="press" data-id="${d.id}" data-btn="${i}" data-testid="press-${d.id}-${i}">${i + 1}</button><button class="small" data-action="press" data-id="${d.id}" data-btn="${i}" data-hold="3" data-testid="hold-${d.id}-${i}" title="Hold 3 s">${i + 1}&#8987;</button>`).join('')}</span>`;
+      <span class="btns">${Array.from({ length: d.buttonCount }, (_, i) => `<button class="small" data-action="press" data-id="${d.id}" data-btn="${i}" data-testid="press-${d.id}-${i}">${i + 1}</button><button class="small" data-action="press" data-id="${d.id}" data-btn="${i}" data-hold="3" data-testid="hold-${d.id}-${i}" title="Hold 3 s">${i + 1}&#8987;</button><button class="small" data-action="press" data-id="${d.id}" data-btn="${i}" data-hold="5" data-testid="hold5-${d.id}-${i}" title="Hold 5 s">${i + 1}&#8987;&#8987;</button>`).join('')}</span>`;
   } else if (d.profile === 'presence') {
-    main = `<span class="meta"><b>${esc(d.name)}</b><small data-testid="occupied-${d.id}">${d.state.occupied ? 'occupied' : 'vacant'}</small></span>
+    main = `<span class="meta"><b>${esc(d.name)}</b><small data-testid="occupied-${d.id}">${d.state.phase}</small></span>
       <button class="small" data-action="motion" data-id="${d.id}" data-testid="motion-${d.id}">Detect motion</button>`;
   } else {
     main = `<span class="meta"><b>${esc(d.name)}</b><small>daylight sensor</small></span>

@@ -115,7 +115,7 @@ const simActions = {
 const simChanges = {
   speed: (a, el) => (app.ui.speed = Number(el.value)),
   range: (a, el) => engine.setInRange(el.dataset.id, el.checked),
-  lux: (a, el) => engine.setLux(el.dataset.id, el.value),
+  lux: (a, el) => engine.setLux(el.dataset.id, Number(el.value)),
   import: (a, el) => {
     const file = el.files[0];
     if (!file) return;

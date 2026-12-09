@@ -2,7 +2,7 @@ export const PROFILES = { onoff: 'On/off', dimmer: 'Dimmer', tw: 'Tunable white'
 export const CCT_MIN = 2700;
 export const CCT_MAX = 6500;
 export const FORMAT = 'wireless-light-control-mock';
-export const VERSION = 1;
+export const VERSION = 2;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
@@ -21,25 +21,26 @@ export function normalizeState(profile, s) {
   return out;
 }
 
-// Refs address a luminaire, a group or a scene: {deviceId} | {groupId} | {sceneId}.
-export const refKey = (r) => (r.deviceId ? 'd:' + r.deviceId : r.groupId ? 'g:' + r.groupId : 's:' + r.sceneId);
+// Refs address a luminaire or a group: {deviceId} | {groupId}.
+export const refKey = (r) => (r.deviceId ? 'd:' + r.deviceId : 'g:' + r.groupId);
 export function parseRefKey(k) {
   const id = k.slice(2);
-  return k[0] === 'd' ? { deviceId: id } : k[0] === 'g' ? { groupId: id } : { sceneId: id };
+  return k[0] === 'd' ? { deviceId: id } : { groupId: id };
 }
 
-function luminaire(id, name, profile) {
+// firmware: which network types a device can join. 'both' = Classic or Evolution.
+function luminaire(id, name, profile, firmware = 'both') {
   return {
-    id, name, type: 'luminaire', profile, paired: false, networkId: null, inRange: true, lock: null,
-    state: { ...normalizeState(profile, { on: false, level: 100, cct: 4000, rgb: { r: 255, g: 255, b: 255 } }), activeSource: null },
+    id, name, type: 'luminaire', profile, firmware, paired: false, networkId: null, inRange: true, stack: [],
+    state: { ...normalizeState(profile, { on: false, level: 100, cct: 4000, rgb: { r: 255, g: 255, b: 255 } }), activeSource: null, activeLevel: null },
   };
 }
-const switchDevice = (id, name, buttonCount) => ({
-  id, name, type: 'switch', profile: 'switch', buttonCount, paired: false, networkId: null, inRange: true, lock: null, state: {},
+const switchDevice = (id, name, profile, buttonCount) => ({
+  id, name, type: 'switch', profile, firmware: 'both', buttonCount, paired: false, networkId: null, inRange: true, stack: [], state: {},
 });
 const sensorDevice = (id, name, profile) => ({
-  id, name, type: 'sensor', profile, paired: false, networkId: null, inRange: true, lock: null,
-  state: { occupied: false, lastMotion: null, lux: 0 },
+  id, name, type: 'sensor', profile, firmware: 'both', paired: false, networkId: null, inRange: true, stack: [],
+  state: { phase: 'idle', lastMotion: null, phaseSince: null, lux: 0 },
 });
 
 // Fresh simulation: all devices unpaired ("nearby"), clock at Monday 08:00.
@@ -50,11 +51,11 @@ export function createInitialState() {
     luminaire('dev3', 'Spot 1', 'dimmer'),
     luminaire('dev4', 'Spot 2', 'dimmer'),
     luminaire('dev5', 'LED strip', 'rgb'),
-    luminaire('dev6', 'Wall lamp', 'onoff'),
-    switchDevice('dev7', 'Wall switch', 4),
-    switchDevice('dev8', 'Bedside switch', 2),
+    luminaire('dev6', 'Wall lamp', 'onoff', 'classic'),
+    switchDevice('dev7', 'Xpress switch', 'xpress', 4),
+    switchDevice('dev8', 'Panel switch', 'panel', 2),
     sensorDevice('dev9', 'Presence sensor', 'presence'),
     sensorDevice('dev10', 'Daylight sensor', 'daylight'),
   ];
-  return { format: FORMAT, version: VERSION, nextId: 1, clock: { t: 8 * 3600 }, devices, networks: [], animations: [] };
+  return { format: FORMAT, version: VERSION, nextId: 1, seq: 0, clock: { t: 8 * 3600 }, devices, networks: [], runs: [] };
 }

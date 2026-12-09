@@ -1,5 +1,6 @@
 // Simulated clock helpers. Time is absolute seconds since Monday 00:00 of the simulation.
 export const DAY = 86400;
+export const EPOCH_DATE = '2026-12-07'; // a Monday; used for date timers
 export const SUNRISE = 6 * 3600 + 30 * 60; // fixed 06:30
 export const SUNSET = 19 * 3600 + 30 * 60; // fixed 19:30
 export const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -13,15 +14,20 @@ export function parseHM(s) {
 export const weekday = (t) => Math.floor(t / DAY) % 7;
 export const secondOfDay = (t) => ((t % DAY) + DAY) % DAY;
 
+// Calendar date (YYYY-MM-DD) of the day containing simulated time t.
+export function dateOf(t) {
+  const d = new Date(Date.parse(EPOCH_DATE + 'T00:00:00Z') + Math.floor(t / DAY) * DAY * 1000);
+  return d.toISOString().slice(0, 10);
+}
+
 export function formatClock(t) {
   const s = Math.floor(secondOfDay(t));
   const p = (n) => String(n).padStart(2, '0');
-  return `${DAY_NAMES[weekday(t)]} ${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
+  return `${DAY_NAMES[weekday(t)]} ${dateOf(t)} ${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
 }
 
-// Seconds after midnight at which a timer fires (before the day offset is applied).
-export function timerFireSecond(timer) {
-  const base =
-    timer.trigger === 'sunrise' ? SUNRISE : timer.trigger === 'sunset' ? SUNSET : parseHM(timer.time || '00:00');
-  return base + (timer.offset || 0) * 60;
+// Second of day for a time spec {kind:'time'|'sunrise'|'sunset', time?, offset? (minutes)}.
+export function specSecond(spec) {
+  const base = spec.kind === 'sunrise' ? SUNRISE : spec.kind === 'sunset' ? SUNSET : parseHM(spec.time || '00:00');
+  return base + (spec.offset || 0) * 60;
 }

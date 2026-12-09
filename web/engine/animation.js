@@ -5,6 +5,7 @@ const lerpNum = (a, b, f) => Math.round(a + (b - a) * f);
 
 // Interpolate between two luminaire states. f in [0,1].
 export function lerpState(a, b, f) {
+  if (f >= 1) return { ...b };
   const level = lerpNum(eff(a), eff(b), f);
   const out = { ...b, on: level > 0, level };
   if (a.cct != null && b.cct != null) out.cct = lerpNum(a.cct, b.cct, f);
@@ -39,17 +40,31 @@ export function trackState(track, from, elapsed, loop) {
   return { state: last, done: !loop };
 }
 
-// Circadian scene: keyframes [{time:'HH:MM', level, cct}] interpolated over a 24 h cycle.
-export function circadianState(keyframes, secondOfDay) {
-  const kfs = keyframes.map((k) => ({ ...k, t: parseHM(k.time) })).sort((a, b) => a.t - b.t);
-  if (!kfs.length) return null;
-  const i = kfs.findLastIndex((k) => k.t <= secondOfDay);
-  const prev = i >= 0 ? kfs[i] : kfs[kfs.length - 1];
+// Circadian profile graph: points [{time:'HH:MM', value}] over 24 h. mode 'curve' interpolates
+// linearly (wrapping past midnight), 'steps' holds each value until the next point.
+export function profileValue(points, mode, secondOfDay) {
+  const ps = points.map((p) => ({ t: parseHM(p.time), v: Number(p.value) })).sort((a, b) => a.t - b.t);
+  if (!ps.length) return null;
+  const i = ps.findLastIndex((p) => p.t <= secondOfDay);
+  const prev = i >= 0 ? ps[i] : ps[ps.length - 1];
+  if (mode === 'steps') return prev.v;
   const pt = i >= 0 ? prev.t : prev.t - DAY;
-  const hasNext = i + 1 < kfs.length;
-  const next = hasNext ? kfs[i + 1] : kfs[0];
+  const hasNext = i + 1 < ps.length;
+  const next = hasNext ? ps[i + 1] : ps[0];
   const nt = hasNext ? next.t : next.t + DAY;
-  const f = nt === pt ? 0 : (secondOfDay - pt) / (nt - pt);
-  const toState = (k) => ({ on: true, level: k.level, ...(k.cct != null ? { cct: k.cct } : {}) });
-  return lerpState(toState(prev), toState(next), f);
+  return nt === pt ? prev.v : prev.v + ((next.v - prev.v) * (secondOfDay - pt)) / (nt - pt);
+}
+
+// Piecewise-linear lookup in [{lux, level}] (open loop daylight graph), clamped at both ends.
+export function graphLevel(graph, lux) {
+  const g = [...graph].sort((a, b) => a.lux - b.lux);
+  if (!g.length) return 100;
+  if (lux <= g[0].lux) return g[0].level;
+  for (let i = 1; i < g.length; i++) {
+    if (lux <= g[i].lux) {
+      const f = (lux - g[i - 1].lux) / (g[i].lux - g[i - 1].lux || 1);
+      return g[i - 1].level + (g[i].level - g[i - 1].level) * f;
+    }
+  }
+  return g[g.length - 1].level;
 }
