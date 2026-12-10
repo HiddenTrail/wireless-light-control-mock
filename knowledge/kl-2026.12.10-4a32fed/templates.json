@@ -1,0 +1,54 @@
+{
+  "templates": [
+    {
+      "id": "report",
+      "products": [
+        "wireless-light-control-mock"
+      ],
+      "source": "templates/report.md",
+      "guidance": "Write for a person on the team who was not there for the run and will decide what to do next. Plain English, short sentences, no headings or lists of your own.\n\nSay only what the run's data says. Every count, state, id and reason you give is one the data holds: take it as it is written there, and do not work out a number of your own. Name a criterion, a finding or a test case by its id (AC2, F1, TC4). Where the data does not say something, say that it does not; do not fill the gap.\n\nThe tables below your text show every status, as code decided it. Your text says what they mean together. It does not repeat them row by row, and it never gives a status the tables do not.",
+      "items": [
+        {
+          "block": "tested-against"
+        },
+        {
+          "block": "usage"
+        },
+        {
+          "id": "summary",
+          "heading": "Summary",
+          "write": "In three to five sentences: what the ticket asked for, what the run put to the application, and what it came to. Give the number of confirmed bugs and of findings that need a manual check, and how many of the acceptance criteria were tested in full. Name each confirmed bug by its id with one clause on what is wrong. If there is no finding, say so plainly. Do not call the story done, passed or accepted: the report says what was tested and what held, and a person decides the rest."
+        },
+        {
+          "block": "result"
+        },
+        {
+          "block": "findings"
+        },
+        {
+          "id": "what-was-not-tested-and-why",
+          "heading": "What was not tested, and why",
+          "write": "One or two sentences for each criterion that was not tested in full: its id, which part was not tested, what stopped it, and what a later run would need in order to test it. Take the reason from the data, in its words where they are clear. Put criteria stopped by the same thing together. If every criterion was tested in full, write the one sentence that says so."
+        },
+        {
+          "block": "criteria"
+        },
+        {
+          "block": "test-cases"
+        },
+        {
+          "block": "exploration"
+        },
+        {
+          "block": "partly"
+        },
+        {
+          "block": "questions"
+        },
+        {
+          "block": "requests"
+        }
+      ]
+    }
+  ]
+}

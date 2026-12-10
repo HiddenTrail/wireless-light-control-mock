@@ -20,6 +20,8 @@ npm test         # engine tests (node:test)
 
 State is kept in `localStorage` and can be exported/imported as JSON from the simulator panel (format `wireless-light-control-mock`, version 2; older versions are rejected). `Reset` returns to the initial devices.
 
+Knowledge documents for test tooling (help, engine API, testability notes) are in `knowledge/<version>/`. They describe the state at the commit named in the version and are not regenerated automatically.
+
 Feature specs in Gherkin are in [`specs/`](specs/README.md); each scenario names the test that checks it or is marked `@manual`.
 
 ## What is implemented
@@ -85,4 +87,5 @@ web/ui/                 phone UI render + handlers, simulator panel
 web/main.js             app wiring: rendering, gestures, persistence, clock runner
 test/                   engine tests (node:test)
 specs/                  Gherkin feature specs
+knowledge/              knowledge documents (heuristics, pages, index, templates, manifest) for test tooling
 ```

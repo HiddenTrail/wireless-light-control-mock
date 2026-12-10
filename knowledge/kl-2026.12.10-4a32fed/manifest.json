@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 3,
+  "version": "kl-2026.12.10-4a32fed",
+  "contentHash": "fc0dee56d8807aee12bc8617803e3af4600284761da00e53faf45c9f9481d532",
+  "builtAt": "2026-12-10T07:02:04.168Z",
+  "commit": "4a32fed",
+  "products": [
+    "wireless-light-control-mock"
+  ],
+  "layers": {
+    "heuristics": {
+      "count": 144,
+      "sha256": "fa8bd1a880e3e97aa55061281a1c8e1591a41b96c648ba21a8048939a90562b4",
+      "estimatedTokens": 17264
+    },
+    "index": {
+      "count": 3,
+      "sha256": "59d80477c6e7bb3c0d1e80cd24c58a9645892eb3d47aaefcdfb7ef6201165fbe",
+      "estimatedTokens": 331
+    },
+    "pages": {
+      "count": 3,
+      "sha256": "42e23b96f724c92ad1fdc7bb08115d4996adb7a880d98051075eb975f34ba7f0",
+      "estimatedTokens": 4285,
+      "parts": 3,
+      "notes": 0
+    },
+    "templates": {
+      "count": 1,
+      "sha256": "91e7aecfcdb62447e60a25657b3ba9438e9d9251f6f83d3447d83f24df3a7bd5",
+      "estimatedTokens": 543
+    }
+  },
+  "sources": {
+    "heuristics/core.json": "ed898a0883217ccbf183ed9199b0f5772423019ced773ee065fe0b8b3478642a",
+    "heuristics/hendrickson.json": "2500cd144dbff6abaf1c0f3f78f7f6fb88ecd97b02a4fb6d53c711891d591282",
+    "heuristics/htsm.json": "b0856cb4cc8cf9a520d75d4bf7a2076e05b1a80a2d84bc908ba035ebec89b961",
+    "heuristics/nielsen.json": "9a22746bb8dc321220ffaf235f734d18a13505d37cd03807183d51a9461d5b6a",
+    "heuristics/owasp.json": "890ac847880f2bbd09bfc8ade1de88d491b1391d791d9d51e7c458dfe3cb6a80",
+    "heuristics/techniques.json": "33ed584a325c110cde507a22ce6b70192b1cf06e9741028fad6a8a5558bf2442",
+    "heuristics/wcag.json": "28322cfacf5eb74c6b5f84719b2b3fa7747924f8b439b576cf716c7d68bdd990",
+    "heuristics/web.json": "3c00cdb987da7b852d16df691297b8f66fe2d2b26cd6847e5060e629b6f44a6a",
+    "heuristics/whittaker.json": "c67118fdb6fbcd8a9078fe178c8c224b5e1e9b46f43f9c859eb7ca6e017c6a49",
+    "templates/report.md": "28ae56c2ea384ca176d742e88905f166286e9ec6f000820370aa403932c3aba5",
+    "wiki/manual/wlcm-engine-api.md": "e571701a91f8d11cec36191bd025aa3cd2c44e68c0bbad6d5e32643d6bce2d09",
+    "wiki/manual/wlcm-help.md": "da06ad4d87d04d3f4863a71f3dd2e11c7ace32695279f28a5607074b06648d76",
+    "wiki/other/wlcm-testability.md": "f3b93c6f6df5bcf19a7e68dc37acb7e0d6f5cd428447ee31721b94a3885c55e2"
+  }
+}

@@ -1,0 +1,2026 @@
+{
+  "heuristics": [
+    {
+      "id": "goldilocks",
+      "name": "Goldilocks",
+      "kind": "technique",
+      "description": "Test too small, just right, and too big values for any bounded field.",
+      "apply": "For each field with a size or range, send one value well under it, one inside it and one well over it.",
+      "tags": [
+        "boundary",
+        "input-field",
+        "numeric-field"
+      ],
+      "base_weight": 2,
+      "source": "core.json"
+    },
+    {
+      "id": "boundary_edges",
+      "name": "Boundary edges",
+      "kind": "technique",
+      "description": "Test values exactly at, one below, and one above a documented limit.",
+      "apply": "Find a stated limit, then send the limit itself and its two nearest neighbours.",
+      "tags": [
+        "boundary",
+        "input-field",
+        "numeric-field"
+      ],
+      "base_weight": 2,
+      "source": "core.json"
+    },
+    {
+      "id": "zero_and_negative",
+      "name": "Zero and negative",
+      "kind": "technique",
+      "description": "Test zero and negative values for any field assumed to be a positive quantity.",
+      "apply": "Send 0, -1 and a large negative number where a count, amount or size is expected.",
+      "tags": [
+        "boundary",
+        "numeric-field",
+        "money"
+      ],
+      "base_weight": 3,
+      "source": "core.json"
+    },
+    {
+      "id": "alphabet_soup",
+      "name": "Alphabet soup",
+      "kind": "technique",
+      "description": "Feed unicode, emoji, whitespace-only, and mixed-script strings into text fields.",
+      "apply": "Enter accented letters, a right-to-left script, emoji and only spaces, then check what is stored and shown.",
+      "tags": [
+        "data-type",
+        "text-field",
+        "i18n"
+      ],
+      "base_weight": 1,
+      "source": "core.json"
+    },
+    {
+      "id": "monetary_precision",
+      "name": "Monetary precision",
+      "kind": "oracle",
+      "description": "Check that monetary values never show float rounding artifacts and use consistent decimal precision.",
+      "apply": "Look at every shown or returned price and total for values like 0.30000000000000004 or mixed decimal places.",
+      "tags": [
+        "data-type",
+        "money",
+        "payment",
+        "consistency"
+      ],
+      "base_weight": 3,
+      "source": "core.json"
+    },
+    {
+      "id": "empty_and_null",
+      "name": "Empty and null",
+      "kind": "technique",
+      "description": "Submit empty string, null, and missing-field variants for every required field.",
+      "apply": "Leave each required field empty, send it as null, and leave it out, one field at a time.",
+      "tags": [
+        "data-type",
+        "input-field",
+        "form",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "core.json"
+    },
+    {
+      "id": "duplicate_replay",
+      "name": "Duplicate replay",
+      "kind": "attack",
+      "description": "Repeat an identical request/transaction and check for idempotency or unintended duplication.",
+      "apply": "Send the same order, payment or create action twice in a row and count what was created or charged.",
+      "tags": [
+        "state",
+        "data-integrity",
+        "payment",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "core.json"
+    },
+    {
+      "id": "ordering_race",
+      "name": "Ordering race",
+      "kind": "attack",
+      "description": "Fire near-simultaneous or out-of-order requests against the same resource/account.",
+      "apply": "Send two changes to the same thing at the same moment, or in the reverse of the usual order.",
+      "tags": [
+        "concurrency",
+        "state",
+        "data-integrity"
+      ],
+      "base_weight": 1,
+      "source": "core.json"
+    },
+    {
+      "id": "sensitive_data_exposure",
+      "name": "Sensitive data exposure",
+      "kind": "oracle",
+      "description": "Check that sensitive fields (secrets, PANs, tokens) are never echoed back in responses or logs.",
+      "apply": "After handling a secret, card number or token, look for it in responses, pages, errors and logs.",
+      "tags": [
+        "security",
+        "privacy",
+        "payment",
+        "login"
+      ],
+      "base_weight": 3,
+      "source": "core.json"
+    },
+    {
+      "id": "long_input",
+      "name": "Long input",
+      "kind": "attack",
+      "description": "Text far longer than anyone would type can be cut off, overflow the layout or be refused without a message.",
+      "apply": "Paste a very long value (thousands of characters) into each text field and check what's stored and shown.",
+      "tags": [
+        "boundary",
+        "text-field",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "special_characters",
+      "name": "Special characters",
+      "kind": "technique",
+      "description": "Quotes, angle brackets, ampersands, slashes and line breaks often break display or storage.",
+      "apply": "Enter text with quotes, <, >, &, / and a line break, then check it comes back exactly as typed.",
+      "tags": [
+        "data-type",
+        "text-field",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "leading_trailing_spaces",
+      "name": "Leading and trailing spaces",
+      "kind": "technique",
+      "description": "Spaces around a value can make two equal values look different, or a required field look filled.",
+      "apply": "Enter a value with spaces before and after it, and a value of only spaces, and compare with the plain value.",
+      "tags": [
+        "data-type",
+        "text-field",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "wrong_data_type",
+      "name": "Wrong data type",
+      "kind": "technique",
+      "description": "A field that expects one type (a number, a date) may accept or mishandle another.",
+      "apply": "Type letters into number fields, a number into a name field, and text into a date field.",
+      "tags": [
+        "data-type",
+        "input-field",
+        "numeric-field",
+        "date-time"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "number_formats",
+      "name": "Number formats",
+      "kind": "technique",
+      "description": "Numbers can be written many ways: decimals, commas, exponents, leading zeros, plus signs.",
+      "apply": "Try 1.5, 1,5, 1e3, 007, +5 and a very large number in numeric fields.",
+      "tags": [
+        "data-type",
+        "numeric-field",
+        "i18n"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "date_edges",
+      "name": "Date edges",
+      "kind": "technique",
+      "description": "Dates break at month ends, leap days, year changes and time zone switches.",
+      "apply": "Try 29 February in leap and non-leap years, 31 April, 31 December and a date around a daylight saving change.",
+      "tags": [
+        "boundary",
+        "date-time",
+        "time"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "far_dates",
+      "name": "Far past and future dates",
+      "kind": "technique",
+      "description": "Dates far from today can fall outside what the product expects to store or show.",
+      "apply": "Enter dates like year 1900, year 2100 and year 0001, and a date of birth in the future.",
+      "tags": [
+        "boundary",
+        "date-time"
+      ],
+      "base_weight": 1,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "count_edges",
+      "name": "Zero, one, many",
+      "kind": "technique",
+      "description": "Code often handles none, exactly one and many items differently, and one of the three is wrong.",
+      "apply": "Try each list, cart or selection with no items, one item and many items.",
+      "tags": [
+        "boundary",
+        "list-paging",
+        "cart",
+        "table"
+      ],
+      "base_weight": 3,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "crud",
+      "name": "Create, read, update, delete",
+      "kind": "technique",
+      "description": "Every kind of thing the product stores should survive being created, viewed, changed and removed.",
+      "apply": "For one kind of record, create it, view it, edit it, view it again, delete it, and check it's really gone.",
+      "tags": [
+        "functionality",
+        "data-integrity",
+        "state"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "follow_the_data",
+      "name": "Follow the data",
+      "kind": "technique",
+      "description": "A value entered in one place should arrive unchanged everywhere it's shown or used.",
+      "apply": "Enter a distinctive value, then find every screen, response or export where it should appear.",
+      "tags": [
+        "data-integrity",
+        "consistency"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "interruptions",
+      "name": "Interruptions",
+      "kind": "attack",
+      "description": "Stopping a task halfway (back, reload, closing, losing the connection) can leave data half saved.",
+      "apply": "Start a multi-step task and interrupt it: go back, reload, close the tab or cut the network, then return.",
+      "tags": [
+        "state",
+        "reliability",
+        "session",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "undo_redo",
+      "name": "Undo and go back",
+      "kind": "technique",
+      "description": "Undo, cancel and the browser's back button should return to a consistent earlier state.",
+      "apply": "After each change, cancel or go back and check nothing half-applied remains.",
+      "tags": [
+        "state",
+        "navigation",
+        "gui"
+      ],
+      "base_weight": 1,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "repeat_quickly",
+      "name": "Repeat quickly",
+      "kind": "attack",
+      "description": "Pressing a control again before the first press finishes can run the action twice.",
+      "apply": "Double-click submit, buy and save buttons, and press them again while the page is still loading.",
+      "tags": [
+        "concurrency",
+        "state",
+        "form",
+        "gui"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "some_none_all",
+      "name": "Some, none, all",
+      "kind": "technique",
+      "description": "Choosing none, some or all of a set of options each exercises different code.",
+      "apply": "In checkbox groups, filters and bulk actions, select nothing, a few and everything.",
+      "tags": [
+        "boundary",
+        "input-field",
+        "search",
+        "table"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "starve",
+      "name": "Starve the product",
+      "kind": "attack",
+      "description": "Missing resources (network, disk, memory, a dependency) should give a clear error, not a hang or silent failure.",
+      "apply": "Slow down or cut the network, or make a dependency unavailable, then use the product.",
+      "tags": [
+        "reliability",
+        "error-handling"
+      ],
+      "base_weight": 1,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "goldilocks_files",
+      "name": "File size and type",
+      "kind": "technique",
+      "description": "Uploads fail in different ways for empty, huge, wrongly named and wrongly typed files.",
+      "apply": "Upload an empty file, a very large one, one with the wrong extension and one whose content doesn't match its extension.",
+      "tags": [
+        "boundary",
+        "file-upload"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "configuration_variations",
+      "name": "Configuration variations",
+      "kind": "technique",
+      "description": "Settings, preferences and environments change behaviour in ways few people test together.",
+      "apply": "Change each user setting (language, currency, display options) and redo a common task.",
+      "tags": [
+        "compatibility",
+        "localization"
+      ],
+      "base_weight": 1,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "never_and_always",
+      "name": "Never and always",
+      "kind": "oracle",
+      "description": "Some things must never happen (data loss, a wrong charge) and some must always hold (a total equals its parts).",
+      "apply": "Write down the product's nevers and alwayses, then check each test result against them.",
+      "tags": [
+        "consistency",
+        "data-integrity"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "beginning_middle_end",
+      "name": "Beginning, middle, end",
+      "kind": "technique",
+      "description": "Items at the start and end of a list, text or sequence are handled by edge cases in the code.",
+      "apply": "Act on the first, a middle and the last item of each list, page and sequence.",
+      "tags": [
+        "boundary",
+        "list-paging",
+        "table"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "state_transitions",
+      "name": "State transitions",
+      "kind": "technique",
+      "description": "Things with a lifecycle (an order, an account) can be pushed into states or orders of steps the design didn't intend.",
+      "apply": "Draw the states something can be in, then try every transition, including ones that shouldn't be allowed.",
+      "tags": [
+        "state",
+        "sequence"
+      ],
+      "base_weight": 2,
+      "source": "hendrickson.json"
+    },
+    {
+      "id": "structure",
+      "name": "Structure",
+      "kind": "product_model",
+      "description": "What does the product actually consist of, physically, code, executables and routines, integral hardware, independently-running services/servers, non-executable files (text, sample data, help files), and collateral (documents, web pages, packaging, license agreements)? Are all these pieces individually testable and accounted for?",
+      "apply": "List the pieces the product is made of (pages, services, files, docs) and check each one can be reached and tested.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "function",
+      "name": "Function",
+      "kind": "product_model",
+      "description": "What does this system's operations actually DO, semantically, not the literal field names, but the real-world actions/effects (e.g. 'authorizes and charges a payment method', 'applies tiered bulk pricing', 'tracks a running balance').",
+      "apply": "Write down what each operation really does for a user, then test that meaning rather than the field names.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "kind": "product_model",
+      "description": "What KINDS of data does this system handle, financial values, PII-adjacent fields, categorical/enum fields, temporal fields, etc.? Focus on the nature and sensitivity of the data itself, not the operations performed on it.",
+      "apply": "List the kinds of data the product takes in and gives out, then give each kind its own tests.",
+      "tags": [
+        "data-type",
+        "data-integrity"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "interfaces",
+      "name": "Interfaces",
+      "kind": "product_model",
+      "description": "Through what conduits is the product accessed or expressed, user interfaces (displays, buttons, fields), system interfaces (logs, other programs, disk, network), APIs/SDKs for third-party developers, and import/export functions that package or interpret data for other products?",
+      "apply": "List every way in and out of the product (screens, APIs, imports, exports) and test each one.",
+      "tags": [
+        "functionality",
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "platform",
+      "name": "Platform",
+      "kind": "product_model",
+      "description": "What does the product depend on that's outside the project itself, external hardware/software required or optional for it to work, embedded components/libraries produced elsewhere, and the resource footprint (memory, filehandles) it consumes in that environment?",
+      "apply": "List what the product depends on outside itself (browser, OS, services) and vary or remove each.",
+      "tags": [
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "kind": "product_model",
+      "description": "What experiences do real users actually have with the product, who are the different kinds of users, what's their physical/environmental context, and what does common, uncommon, extreme, and disfavored (careless, malicious, mistaken) use of it look like?",
+      "apply": "Describe who uses the product and how, then test the common, the rare and the careless ways of using it.",
+      "tags": [
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "kind": "product_model",
+      "description": "How does the product relate to time, time-related data (timeouts, timezones, holidays, warranty periods), timing relationships between input and output, pacing (fast/slow/bursty input), and concurrency (multiple things happening at once)?",
+      "apply": "Look for anything that depends on time (timeouts, dates, time zones, order of events) and change it.",
+      "tags": [
+        "time",
+        "date-time",
+        "concurrency"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "capability",
+      "name": "Capability",
+      "kind": "quality_criterion",
+      "description": "Can it perform the required functions? Sufficiency, does it have all the capabilities necessary for its purpose, and correctness, can it function as intended and produce output that's acceptably accurate?",
+      "apply": "Check the product can actually do each thing it's for, completely and correctly.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability",
+      "kind": "quality_criterion",
+      "description": "Will it work well and resist failure in all required situations, robustness (no degradation over time or under reasonable stress), error handling (graceful failure and recovery from bad data or conditions), data integrity (protection from loss or corruption), and safety (won't harm life or property even under failure)?",
+      "apply": "Use it for longer, with bad input and in odd situations, and watch for failures and degradation.",
+      "tags": [
+        "reliability",
+        "error-handling"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "usability",
+      "name": "Usability",
+      "kind": "quality_criterion",
+      "description": "How easy is it for a real user to use, learnability (can the intended user rapidly master its operation), operability (minimum effort and fuss to operate day-to-day), and accessibility (meets accessibility standards and platform accessibility features)?",
+      "apply": "Try each task as a new user would and note where it's slow to learn, confusing or error-prone.",
+      "tags": [
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "charisma",
+      "name": "Charisma",
+      "kind": "quality_criterion",
+      "description": "How appealing is the product, aesthetics (appeals to the senses), uniqueness (new or special in some way), entrancement (users get hooked, have fun, or stay engaged), and image (projects the desired impression of quality)?",
+      "apply": "Note whether the product looks and feels appealing and trustworthy, not just whether it works.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "kind": "quality_criterion",
+      "description": "How well is it protected against unauthorized use or intrusion, authentication (verifying who a user is), authorization (rights granted to authenticated users at varying privilege levels), privacy (protecting customer/employee data from unauthorized people), and security holes (ways the system fails to enforce security, including via social engineering)?",
+      "apply": "Check that only the right people can see and do what they should, and that data stays protected.",
+      "tags": [
+        "security",
+        "privacy",
+        "login",
+        "session"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "scalability",
+      "name": "Scalability",
+      "kind": "quality_criterion",
+      "description": "How well does the deployment of the product scale up or down, in users, data volume, load, or geographic distribution?",
+      "apply": "Grow the number of users, the amount of data or the load, and watch how the product copes.",
+      "tags": [
+        "performance"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "compatibility",
+      "name": "Compatibility",
+      "kind": "quality_criterion",
+      "description": "How well does it work with external components and configurations, other applications, particular operating systems, particular hardware, earlier versions of itself (backward compatibility), and does it avoid unnecessarily hogging memory, storage, or other shared resources?",
+      "apply": "Run it with other browsers, systems, settings and neighbouring software it has to work with.",
+      "tags": [
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "kind": "quality_criterion",
+      "description": "How speedy and responsive is it, under normal and under adverse conditions?",
+      "apply": "Time the main actions, under normal load and under heavy load, and compare with what users would accept.",
+      "tags": [
+        "performance"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "installability",
+      "name": "Installability",
+      "kind": "quality_criterion",
+      "description": "How easily can it be installed onto its target platform(s), does it recognize missing or insufficient system requirements, what parts of the system does installation affect and where are files/resources stored, is uninstallation clean, can upgrades/patches be applied easily while respecting existing configuration, and who or what schedule handles installation?",
+      "apply": "Install, upgrade and uninstall it, including on a system that's missing something it needs.",
+      "tags": [
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "kind": "quality_criterion",
+      "description": "How well can we create, test, and modify it, supportability (economical to support users), testability (how effectively it can be tested), maintainability (economical to build, fix, or enhance), portability (economical to port or reuse elsewhere), and localizability (economical to adapt for other places)?",
+      "apply": "Judge how easy the product is to test, support and change: logs, error messages, configurability.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "function_testing",
+      "name": "Function Testing",
+      "kind": "technique",
+      "description": "Test what it can do: identify the product's functions and subfunctions, determine how you'd know if a function is capable of working, test each one individually, and confirm it does what it's supposed to and not what it isn't supposed to do.",
+      "apply": "List the functions and subfunctions, decide how you'd know each works, and test them one at a time.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "claims_testing",
+      "name": "Claims Testing",
+      "kind": "technique",
+      "description": "Challenge every claim: identify reference materials with claims about the product (SLAs, EULAs, ads, specs, help text, manuals), analyze and clarify vague claims, test each one, and, if testing from an explicit spec, expect spec and product to be brought into alignment. Related to but distinct from the 'claims' FEW-HICCUPPS oracle below, that oracle judges whether a documented claim holds true for a given result, while this technique is the procedural approach of hunting down and testing every claim the product makes.",
+      "apply": "Collect every claim the docs, help or marketing make, and test each one literally.",
+      "tags": [
+        "functionality",
+        "consistency"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "domain_testing",
+      "name": "Domain Testing",
+      "kind": "technique",
+      "description": "Partition the data: look at data the product processes (including outputs, not just inputs), decide which specific values to test with (boundary, typical, convenient, invalid, best-representative), consider combinations worth testing together, and use inputs that force the whole range of possible outputs to occur.",
+      "apply": "Split each input and output into groups that should behave alike, then test one value per group and the edges.",
+      "tags": [
+        "boundary",
+        "data-type",
+        "input-field"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "user_testing",
+      "name": "User Testing",
+      "kind": "technique",
+      "description": "Involve the users: identify categories or roles of users, determine what each does and values (use cases), get real user data or logs or bring real users in, otherwise systematically simulate a user carefully, and favor a variety of users/roles over just one.",
+      "apply": "Work through the product as each kind of user would, with their goals and habits.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "stress_testing",
+      "name": "Stress Testing",
+      "kind": "technique",
+      "description": "Overwhelm the product: look for sub-systems or functions vulnerable to overload or breakage under challenging data or constrained resources, then select or generate challenging conditions to test with (large or complex data, high loads, long runs, many test cases, low memory).",
+      "apply": "Push the parts most likely to break (big inputs, many requests, little memory) past normal limits.",
+      "tags": [
+        "performance",
+        "reliability"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "risk_testing",
+      "name": "Risk Testing",
+      "kind": "technique",
+      "description": "Imagine a problem, then look for it: what kinds of problems could the product have, which matter most, how would you detect them if present, and design tests specifically to reveal them, consulting experts, design docs, past bug reports, or risk heuristics as needed.",
+      "apply": "Imagine a specific problem the product could have, then design a test that would reveal it.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "flow_testing",
+      "name": "Flow Testing",
+      "kind": "technique",
+      "description": "Do one thing after another: perform multiple activities connected end-to-end (e.g. tours through a state model) without resetting the system between actions, varying timing and sequencing, and trying parallel threads.",
+      "apply": "Do several actions in a row without resetting, so each one starts from what the last one left.",
+      "tags": [
+        "sequence",
+        "state"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "tool_supported_testing",
+      "name": "Tool-Supported Testing",
+      "kind": "technique",
+      "description": "Use tools to make testers more powerful: look for or develop tools that perform many actions or checks, partially automate test coverage, partially automate oracles, detect changes automatically, or generate test data automatically.",
+      "apply": "Use a tool to do many actions or checks a person couldn't, such as many inputs or long runs.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "scenario_testing",
+      "name": "Scenario Testing",
+      "kind": "technique",
+      "description": "Test to a compelling story: think about everything going on around the product, design tests involving meaningful and complex interactions with it, where a good scenario is a compelling story of how someone who matters might do something that matters with the product.",
+      "apply": "Write a realistic story of someone using the product for a real goal, and follow it through.",
+      "tags": [
+        "functionality",
+        "sequence"
+      ],
+      "base_weight": 1,
+      "source": "htsm.json"
+    },
+    {
+      "id": "visibility_of_status",
+      "name": "Visibility of system status",
+      "kind": "oracle",
+      "description": "The product should always show what's going on: loading, saved, failed.",
+      "apply": "After each action, check the page shows whether it's working, done or failed.",
+      "tags": [
+        "gui",
+        "usability",
+        "notification"
+      ],
+      "base_weight": 2,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "match_real_world",
+      "name": "Match with the real world",
+      "kind": "oracle",
+      "description": "Words and ordering should be the user's, not the system's internal terms.",
+      "apply": "Read labels and messages for jargon, internal codes or ordering a user wouldn't expect.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "user_control",
+      "name": "User control and freedom",
+      "kind": "oracle",
+      "description": "Users need a clear way out: cancel, close, undo, back.",
+      "apply": "In every dialog, form and multi-step flow, look for a way to leave without harm.",
+      "tags": [
+        "gui",
+        "usability",
+        "dialog",
+        "navigation"
+      ],
+      "base_weight": 2,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "consistency_standards",
+      "name": "Consistency and standards",
+      "kind": "oracle",
+      "description": "The same thing should look and work the same everywhere, and follow platform conventions.",
+      "apply": "Compare how similar controls, words and actions behave on different pages.",
+      "tags": [
+        "gui",
+        "usability",
+        "consistency"
+      ],
+      "base_weight": 2,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "error_prevention",
+      "name": "Error prevention",
+      "kind": "oracle",
+      "description": "Good design stops mistakes before they happen, for example by disabling invalid choices or confirming risky ones.",
+      "apply": "Try to make a mistake the design could have prevented, like submitting an obviously wrong value.",
+      "tags": [
+        "gui",
+        "usability",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "recognition_over_recall",
+      "name": "Recognition rather than recall",
+      "kind": "oracle",
+      "description": "Users shouldn't have to remember information from one screen to use on another.",
+      "apply": "Look for steps that need something the user saw earlier but can no longer see.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "flexibility_efficiency",
+      "name": "Flexibility and efficiency",
+      "kind": "oracle",
+      "description": "Frequent users should have shortcuts, while new users can still find their way.",
+      "apply": "Check for shortcuts (keyboard, search, defaults) in frequent tasks.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "minimalist_design",
+      "name": "Minimalist design",
+      "kind": "oracle",
+      "description": "Every extra piece of information competes with the relevant ones.",
+      "apply": "Look for pages where clutter hides the main action or information.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "error_recovery",
+      "name": "Help users recover from errors",
+      "kind": "oracle",
+      "description": "Error messages should be plain, point at the problem and suggest a fix.",
+      "apply": "Cause input errors and check the message says what's wrong and how to fix it, next to the field.",
+      "tags": [
+        "gui",
+        "usability",
+        "error-handling",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "help_documentation",
+      "name": "Help and documentation",
+      "kind": "oracle",
+      "description": "Help should be easy to find, focused on the task and short.",
+      "apply": "Look for help where users are likely to need it, and check it matches what the product does.",
+      "tags": [
+        "gui",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "nielsen.json"
+    },
+    {
+      "id": "owasp_object_access",
+      "name": "Other users' objects",
+      "kind": "attack",
+      "description": "An object belongs to one user or account, and another user shouldn't be able to read it by asking for its id: the check must be on the owner, not just on being logged in.",
+      "apply": "Take the id of something your own account owns, then ask for ids that belong to another account you were given, or neighbouring ids, with plain reads. Stop at the first response that returns another account's data, record the request, and don't read further.",
+      "tags": [
+        "api",
+        "security",
+        "authorization",
+        "account",
+        "privacy"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_no_credentials",
+      "name": "Protected calls without credentials",
+      "kind": "attack",
+      "description": "Every call that needs a login should refuse a request with no credentials, an empty token or a malformed one, not answer as if the caller were known.",
+      "apply": "Repeat a few reads that normally need a login, this time with no credentials, and compare with the normal answer. If the tool can also send an altered or made-up token, try that once; if it can't, report that part as not tested. Stop at the first answer that returns protected data, record it, and don't go on to other endpoints.",
+      "tags": [
+        "api",
+        "security",
+        "authorization",
+        "login",
+        "session"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_login_responses",
+      "name": "What a failed login gives away",
+      "kind": "oracle",
+      "description": "A failed login shouldn't tell the caller whether the account exists, which part was wrong, or how many attempts remain before something happens.",
+      "apply": "Make one failed login with a known account and a wrong password, and one with an account that doesn't exist, and compare status, message, fields and timing. If the policy refuses sending a login, report this as not tested, and don't work around it. Make at most 3 failed attempts in all, and stop at the first difference worth reporting.",
+      "tags": [
+        "api",
+        "security",
+        "login",
+        "error-handling",
+        "privacy"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_response_properties",
+      "name": "Properties that shouldn't be there",
+      "kind": "oracle",
+      "description": "A response should hold only what the caller may see: fields such as password hashes, internal ids, roles, flags or other users' details are signs the whole object is returned and filtered too late.",
+      "apply": "Read the full body of a few ordinary responses, and list any field the user has no reason to see. If writes are allowed, send an update with one extra field the user shouldn't control, such as a role, and read it back. If writes aren't allowed, report that part as not tested. Stop at the first field that leaks or is accepted.",
+      "tags": [
+        "api",
+        "security",
+        "authorization",
+        "privacy",
+        "data-integrity"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_function_access",
+      "name": "Functions above the user's role",
+      "kind": "attack",
+      "description": "Actions meant for another role, such as administrators, should be refused to an ordinary user even when the user knows or guesses the address.",
+      "apply": "As an ordinary user, request addresses that look administrative or belong to another role, named in the documents or by the product itself, using reads first. Don't send writes unless the policy allows them. Stop at the first one that works, and record it.",
+      "tags": [
+        "api",
+        "security",
+        "authorization",
+        "account"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_resource_limits",
+      "name": "Limits on what one call may ask for",
+      "kind": "attack",
+      "description": "A call shouldn't let one caller ask for a huge page, a deep nesting or an unbounded amount of work; the product should refuse or cap it.",
+      "apply": "Ask a list for a page size far above the default, once, and for a very deep page, once, and note whether it caps, refuses or complies. Make at most 3 such requests per endpoint, never loop them, and stop if a response is slow or fails.",
+      "tags": [
+        "api",
+        "security",
+        "performance",
+        "list-paging",
+        "boundary"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_repeated_flow",
+      "name": "A business step repeated",
+      "kind": "attack",
+      "description": "A step meant to happen once or rarely per user, such as claiming a code, signing up, or asking for a reset, shouldn't work the same way every time it is repeated.",
+      "apply": "Pick one such step the product describes, do it once as intended, then once more straight away, and compare. At most 2 repeats, with data you were given, and only if writes are allowed. Otherwise report it as not tested. Stop at the first repeat that is accepted.",
+      "tags": [
+        "api",
+        "security",
+        "sequence",
+        "state",
+        "functionality"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_url_fields",
+      "name": "Addresses the server is asked to fetch",
+      "kind": "attack",
+      "description": "When a field takes a URL that the server will then fetch, such as an image, an import or a callback, the server shouldn't fetch an address the user has no business reaching.",
+      "apply": "For a field or form that takes a URL, give it an address on the system itself that you know is harmless, and note whether the server fetched it and what it returned. Use only the system's own host, never another address, and make 1 request per field. Stop at the first sign that the server fetches it, and record it.",
+      "tags": [
+        "api",
+        "gui",
+        "security",
+        "input-field",
+        "functionality"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_error_internals",
+      "name": "Internals in API errors",
+      "kind": "oracle",
+      "description": "Error responses and headers shouldn't reveal software names and versions, file paths, queries, internal addresses or stack traces that help someone who wants to attack the product.",
+      "apply": "Send a request for a path that doesn't exist, one with a malformed body, and one with a wrong method, and read the body and headers of each. Make no more than 3 requests per endpoint. Note anything that reveals more than 'something went wrong', and stop at the first response that shows a path, query or stack trace, without trying to draw out more.",
+      "tags": [
+        "api",
+        "security",
+        "error-handling",
+        "privacy"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_other_versions",
+      "name": "Older and undocumented endpoints",
+      "kind": "technique",
+      "description": "An older version of an API, a test endpoint or a documented-but-retired call can still answer, often with weaker checks than the current one.",
+      "apply": "Look for versions and endpoints named in the documents, responses or links, and request only those with reads, comparing what they allow with the current ones. Don't guess at addresses beyond them. Stop at the first one that answers where the product says it shouldn't.",
+      "tags": [
+        "api",
+        "security",
+        "authorization",
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_input_markers",
+      "name": "Marker strings in inputs",
+      "kind": "attack",
+      "description": "Text a user types should be treated as data. Characters with special meaning in queries, markup or templates shouldn't cause an error, change the result, or come back unescaped.",
+      "apply": "In one text field at a time, send a harmless marker, such as a single quote, a double quote or a bold tag, and read the response for errors, changed results or text echoed back unescaped. Use at most 3 markers per field, and never a payload meant to read, change or delete anything. Stop at the first sign of trouble, and record it.",
+      "tags": [
+        "api",
+        "security",
+        "injection",
+        "input-field",
+        "text-field",
+        "data-type"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_forced_browsing",
+      "name": "Pages not meant for this user",
+      "kind": "attack",
+      "description": "A screen meant for another role, or for another user's data, should be refused when the user types its address, even though the product shows them no link to it. Hiding a menu item isn't access control.",
+      "apply": "Logged in as an ordinary user, and once logged out, open by address the screens that look administrative or belong to another role, taken from links, documents or the product's own pages. Change one id in the address of a screen showing your own data to a neighbouring id or another account's. Open at most 5 addresses, and stop at the first screen that shows what it shouldn't, and record it.",
+      "tags": [
+        "gui",
+        "security",
+        "authorization",
+        "navigation",
+        "account",
+        "privacy"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_sensitive_exposure",
+      "name": "Sensitive values on show or in the address",
+      "kind": "oracle",
+      "description": "Passwords, tokens, and whole card or account numbers shouldn't appear in the address, in plain text on a screen that doesn't need them, or travel in a form sent over an unprotected connection.",
+      "apply": "While logging in, resetting a password and using account or payment screens, read the address bar after each step, note values shown in full that could be masked, and note whether a form carrying a password is sent from an unprotected page. Use only the system's own test accounts. Stop at the first secret you find, and record where it was.",
+      "tags": [
+        "gui",
+        "security",
+        "privacy",
+        "login",
+        "password-reset",
+        "payment",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_input_markers",
+      "name": "Marker strings on screens",
+      "kind": "attack",
+      "description": "Text a user types, or that arrives in an address parameter, should be shown back as text. Markup characters shouldn't change how the page looks, break its layout, or be run.",
+      "apply": "In one text field or address parameter at a time, enter a harmless marker, such as a bold tag around a word, a double quote, or an ampersand, and look where the text is shown back: the result, a list, a message, the page title. Use at most 3 markers per field, and never a script or anything meant to run. Stop at the first marker that is shown as markup or breaks the page, and record where.",
+      "tags": [
+        "gui",
+        "security",
+        "injection",
+        "input-field",
+        "text-field",
+        "form",
+        "search"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_skipped_steps",
+      "name": "Steps skipped, repeated or out of order",
+      "kind": "attack",
+      "description": "A flow with several steps, such as checkout, registration or a reset, should hold its order on the server: going straight to a later step, going back, or sending a step twice shouldn't get around a check.",
+      "apply": "In one such flow, open a later step by its address before finishing the earlier ones, and after finishing, use the back button and send the last step again, once each. Only do the steps that change data if the policy allows them, and otherwise report that part as not tested. Stop at the first step that is accepted when it shouldn't be.",
+      "tags": [
+        "gui",
+        "security",
+        "sequence",
+        "state",
+        "form",
+        "cart",
+        "payment"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_default_pages",
+      "name": "Default, debug and listing pages",
+      "kind": "oracle",
+      "description": "A product shouldn't show a server's default page, a listing of its files, a debug or test page, or an error page with more detail than the user needs.",
+      "apply": "Open the pages the product or its documents name, a page that doesn't exist, and a page with an id that doesn't exist, and read what each shows. Open only addresses that something names, and make no guesses at hidden ones. Stop at the first page that shows a file listing, a debug screen or internal detail, and record it.",
+      "tags": [
+        "gui",
+        "security",
+        "navigation",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_versions_shown",
+      "name": "Software and versions on show",
+      "kind": "oracle",
+      "description": "Footers, about pages, error pages and page source that name software and exact versions help someone looking for known weaknesses, and are worth a note so a person can check they are kept up to date.",
+      "apply": "While you use the product, note each name and version it shows of itself, a server or a library, and where. Record them as leads only: don't look anything up, test it, or try to prove a weakness. Stop collecting after you've seen the main screens, and report what you noted.",
+      "tags": [
+        "gui",
+        "security",
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_logout",
+      "name": "After logging out",
+      "kind": "attack",
+      "description": "Logging out should end the session on the server: the back button, a saved address or a repeated request shouldn't give back protected screens or actions.",
+      "apply": "Log in with a test account, open one protected screen, log out, then press back and open the screen's address again. Do this once per account, and do nothing that changes data. Stop at the first protected screen that still shows data after logout, and record it.",
+      "tags": [
+        "gui",
+        "security",
+        "session",
+        "login",
+        "account"
+      ],
+      "base_weight": 3,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_login_messages",
+      "name": "What login and reset screens give away",
+      "kind": "oracle",
+      "description": "A failed login or a password reset shouldn't tell the user whether an account exists, and repeated failures shouldn't go unnoticed with no limit or delay.",
+      "apply": "Try one failed login with a known account and a wrong password, one with an account that doesn't exist, and one reset request for each, and compare the messages, the screens and how long they take. Use only the system's own test accounts, and if the policy refuses a login or a reset request, report that part as not tested, and don't work around it. Make at most 3 failed logins in all, and stop at the first difference worth reporting.",
+      "tags": [
+        "gui",
+        "security",
+        "login",
+        "password-reset",
+        "error-handling",
+        "privacy"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_password_rules",
+      "name": "Passwords the product accepts",
+      "kind": "attack",
+      "description": "Where a user sets a password, the product should refuse one that is empty, very short or a well-known weak one, and should say so clearly.",
+      "apply": "On a test account, if the policy allows changing data, try setting an empty password, then a one-character one, then one very common weak password, once each, and note what is accepted. Otherwise report this as not tested. Stop at the first weak password that is accepted, restore the account's password, and record it.",
+      "tags": [
+        "gui",
+        "security",
+        "registration",
+        "password-reset",
+        "account",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "owasp_gui_upload_checks",
+      "name": "Files the product accepts",
+      "kind": "attack",
+      "description": "A screen that takes a file should check what it receives, its type, its size and its contents, not only its name, and shouldn't accept what it can't use.",
+      "apply": "On an upload or import screen, if the browser can give a file and the policy allows it, send a small harmless text file with the wrong extension, then an empty file, once each, and note what is accepted or how it fails. Otherwise report this as not tested. Never send anything executable or large. Stop at the first file that is accepted when it shouldn't be, and record it.",
+      "tags": [
+        "gui",
+        "security",
+        "file-upload",
+        "data-integrity",
+        "boundary"
+      ],
+      "base_weight": 2,
+      "source": "owasp.json"
+    },
+    {
+      "id": "equivalence_classes",
+      "name": "Equivalence classes",
+      "kind": "technique",
+      "description": "Inputs that should be handled the same way form a class; one value per class is enough to start.",
+      "apply": "Split each input into valid and invalid groups, and test one typical value from each group.",
+      "tags": [
+        "data-type",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "techniques.json"
+    },
+    {
+      "id": "pairwise",
+      "name": "Pairwise combinations",
+      "kind": "technique",
+      "description": "Most bugs from combining settings need only two of them to interact, so covering every pair is efficient.",
+      "apply": "List options that can be combined, then pick tests so each pair of values appears together at least once.",
+      "tags": [
+        "compatibility",
+        "input-field",
+        "form"
+      ],
+      "base_weight": 1,
+      "source": "techniques.json"
+    },
+    {
+      "id": "decision_table",
+      "name": "Decision table",
+      "kind": "technique",
+      "description": "Rules with several conditions are easy to get wrong for some combination of those conditions.",
+      "apply": "Write each business rule as conditions and outcomes, and test every combination of the conditions.",
+      "tags": [
+        "functionality",
+        "form"
+      ],
+      "base_weight": 1,
+      "source": "techniques.json"
+    },
+    {
+      "id": "error_guessing",
+      "name": "Error guessing",
+      "kind": "technique",
+      "description": "Experience says where developers often slip: off-by-one, empty cases, time zones, rounding.",
+      "apply": "List the mistakes you'd expect in this kind of feature and write one test for each.",
+      "tags": [
+        "functionality",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "techniques.json"
+    },
+    {
+      "id": "error_messages",
+      "name": "Error messages",
+      "kind": "oracle",
+      "description": "An error message should say what went wrong and what to do, without technical noise or leaked internals.",
+      "apply": "Cause each error you can and read the message: is it clear, correct, and free of stack traces or internal details?",
+      "tags": [
+        "error-handling",
+        "usability",
+        "security"
+      ],
+      "base_weight": 2,
+      "source": "techniques.json"
+    },
+    {
+      "id": "round_trip",
+      "name": "Round trip",
+      "kind": "technique",
+      "description": "Data that goes out and comes back (save and load, export and import) should come back the same.",
+      "apply": "Save or export something, load or import it again, and compare with the original field by field.",
+      "tags": [
+        "data-integrity",
+        "consistency"
+      ],
+      "base_weight": 2,
+      "source": "techniques.json"
+    },
+    {
+      "id": "tours",
+      "name": "Touring",
+      "kind": "technique",
+      "description": "Following a theme through the product (money, landmarks, the longest path) finds areas nobody planned tests for.",
+      "apply": "Pick a theme, like everything to do with money or every screen reachable from the menu, and visit all of it.",
+      "tags": [
+        "functionality",
+        "navigation"
+      ],
+      "base_weight": 1,
+      "source": "techniques.json"
+    },
+    {
+      "id": "permissions_matrix",
+      "name": "Permissions matrix",
+      "kind": "technique",
+      "description": "Each kind of user should see and do only what their role allows.",
+      "apply": "List roles and actions, then try each action as each role, including as a visitor who isn't logged in.",
+      "tags": [
+        "security",
+        "account",
+        "login"
+      ],
+      "base_weight": 2,
+      "source": "techniques.json"
+    },
+    {
+      "id": "oracle_by_comparison",
+      "name": "Oracle by comparison",
+      "kind": "oracle",
+      "description": "Two ways of getting the same answer (the page and the API, two screens) should agree.",
+      "apply": "Get the same number or list two ways and compare them.",
+      "tags": [
+        "consistency",
+        "api",
+        "gui"
+      ],
+      "base_weight": 2,
+      "source": "techniques.json"
+    },
+    {
+      "id": "text_alternatives",
+      "name": "Text alternatives",
+      "kind": "oracle",
+      "description": "Images, icons and icon-only buttons need a text name for screen reader users.",
+      "apply": "Check that every image and icon button has a meaningful accessible name, not a file name or nothing.",
+      "tags": [
+        "gui",
+        "accessibility"
+      ],
+      "base_weight": 2,
+      "source": "wcag.json"
+    },
+    {
+      "id": "keyboard_only",
+      "name": "Keyboard only",
+      "kind": "technique",
+      "description": "Everything must work without a mouse, with no place where keyboard focus gets stuck.",
+      "apply": "Do each main task using only Tab, Shift+Tab, Enter, Space, the arrow keys and Escape.",
+      "tags": [
+        "gui",
+        "accessibility"
+      ],
+      "base_weight": 2,
+      "source": "wcag.json"
+    },
+    {
+      "id": "visible_focus",
+      "name": "Visible focus",
+      "kind": "oracle",
+      "description": "The keyboard focus should always be visible, and move in a sensible order.",
+      "apply": "Tab through each page and check you can always see where the focus is and that its order makes sense.",
+      "tags": [
+        "gui",
+        "accessibility"
+      ],
+      "base_weight": 2,
+      "source": "wcag.json"
+    },
+    {
+      "id": "colour_contrast",
+      "name": "Colour contrast",
+      "kind": "oracle",
+      "description": "Text needs enough contrast with its background to be readable.",
+      "apply": "Check text and important icons against their background, especially greyed-out, placeholder and small text.",
+      "tags": [
+        "gui",
+        "accessibility"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "not_colour_alone",
+      "name": "Not colour alone",
+      "kind": "oracle",
+      "description": "Meaning shouldn't be carried by colour only, such as a red border for an error.",
+      "apply": "Look for states shown only by colour, and check there's also text or an icon.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "form"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "form_labels",
+      "name": "Form labels",
+      "kind": "oracle",
+      "description": "Every input needs a label that stays visible and is tied to the field, not just placeholder text.",
+      "apply": "Check each field has a visible label and that its accessible name matches it.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "form",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "wcag.json"
+    },
+    {
+      "id": "error_identification",
+      "name": "Error identification",
+      "kind": "oracle",
+      "description": "Input errors must be described in text, next to the field, and announced to assistive technology.",
+      "apply": "Cause an input error and check the message is in text, tied to the field and not only a colour change.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "form",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "wcag.json"
+    },
+    {
+      "id": "zoom_reflow",
+      "name": "Zoom and reflow",
+      "kind": "technique",
+      "description": "Pages must stay usable at 200% zoom and on a narrow screen, without horizontal scrolling.",
+      "apply": "Zoom to 200% and narrow the window to phone width, then do a main task.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "compatibility"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "page_structure",
+      "name": "Page structure",
+      "kind": "oracle",
+      "description": "Headings, landmarks and a page title let assistive technology users find their way.",
+      "apply": "Check each page has a meaningful title, one main heading and headings that describe its sections.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "navigation"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "dialog_focus",
+      "name": "Dialog focus",
+      "kind": "oracle",
+      "description": "When a dialog opens, focus should move into it, stay in it and return when it closes.",
+      "apply": "Open each dialog with the keyboard, tab around inside it, close it with Escape and check where the focus lands.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "dialog"
+      ],
+      "base_weight": 2,
+      "source": "wcag.json"
+    },
+    {
+      "id": "timing_adjustable",
+      "name": "Adjustable timing",
+      "kind": "oracle",
+      "description": "Time limits and moving content should be avoidable, pausable or long enough.",
+      "apply": "Look for timeouts, auto-advancing content and messages that vanish before they can be read.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "time",
+        "notification",
+        "session"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "status_messages",
+      "name": "Status messages",
+      "kind": "oracle",
+      "description": "Messages that appear without a page change (saved, added to cart) should be announced to screen readers.",
+      "apply": "Trigger a status message and check it's in a live region or otherwise exposed to assistive technology.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "notification"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "language_of_page",
+      "name": "Language of the page",
+      "kind": "oracle",
+      "description": "The page should declare its language, and switch it when the user changes language.",
+      "apply": "Check the page's lang attribute, then change the language and check it again.",
+      "tags": [
+        "gui",
+        "accessibility",
+        "localization",
+        "i18n"
+      ],
+      "base_weight": 1,
+      "source": "wcag.json"
+    },
+    {
+      "id": "broken_links",
+      "name": "Broken links",
+      "kind": "oracle",
+      "description": "Links and buttons that lead nowhere, to an error page or to the wrong place are easy to miss.",
+      "apply": "Follow each link and navigation control and check it lands on the page its label promises.",
+      "tags": [
+        "gui",
+        "link",
+        "navigation"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "deep_link",
+      "name": "Deep link and reload",
+      "kind": "technique",
+      "description": "A page opened directly by URL, or reloaded, may lose state the app kept in memory.",
+      "apply": "Copy a page's URL, open it in a new tab and reload it, then compare with reaching it by clicking.",
+      "tags": [
+        "gui",
+        "navigation",
+        "state",
+        "session"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "back_button",
+      "name": "Back button",
+      "kind": "technique",
+      "description": "The browser's back button can resubmit forms, show stale data or break single-page apps.",
+      "apply": "After each navigation and each form submission, press back and then forward.",
+      "tags": [
+        "gui",
+        "navigation",
+        "state",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "session_expiry",
+      "name": "Session expiry",
+      "kind": "technique",
+      "description": "When a session ends, the next action should ask to log in again without losing the user's work silently.",
+      "apply": "Log in, wait for the session to expire or log out in another tab, then try to act.",
+      "tags": [
+        "session",
+        "login",
+        "state"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "multiple_tabs",
+      "name": "Several tabs",
+      "kind": "technique",
+      "description": "The same app open in two tabs can get out of step, for example after logging out in one.",
+      "apply": "Open the app in two tabs, change something or log out in one, and use the other.",
+      "tags": [
+        "gui",
+        "session",
+        "state",
+        "concurrency"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "search_edges",
+      "name": "Search edges",
+      "kind": "technique",
+      "description": "Search handles empty queries, no results, many results and special characters in different ways.",
+      "apply": "Search for nothing, for something that can't exist, for a very common word and for text with symbols.",
+      "tags": [
+        "search",
+        "boundary",
+        "input-field"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "paging_edges",
+      "name": "Paging edges",
+      "kind": "technique",
+      "description": "The first page, the last page and changing the page size are where paging usually breaks.",
+      "apply": "Go to the first and last page, change the page size on a later page, and check no items repeat or go missing.",
+      "tags": [
+        "list-paging",
+        "boundary",
+        "table"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "sort_and_filter",
+      "name": "Sort and filter",
+      "kind": "technique",
+      "description": "Sorting and filtering together, or with paging, can drop or repeat items.",
+      "apply": "Sort, filter and page through the same list in different orders and compare the items you see.",
+      "tags": [
+        "list-paging",
+        "table",
+        "search",
+        "consistency"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "cart_totals",
+      "name": "Cart totals",
+      "kind": "oracle",
+      "description": "A cart's total should always equal its items times their prices, plus the stated extras.",
+      "apply": "Add, change and remove items, and recompute the total by hand after each step.",
+      "tags": [
+        "cart",
+        "money",
+        "consistency",
+        "payment"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "login_variants",
+      "name": "Login variants",
+      "kind": "technique",
+      "description": "Login has many paths: wrong password, unknown user, empty fields, different letter case, remember me.",
+      "apply": "Try each variant with a test account and check the messages are clear and that remember me behaves as stated.",
+      "tags": [
+        "login",
+        "form",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "registration_rules",
+      "name": "Registration rules",
+      "kind": "technique",
+      "description": "Sign-up forms enforce rules (unique email, password rules, required fields) that may be applied inconsistently.",
+      "apply": "Register with a duplicate email, weak and strong passwords, and each required field missing.",
+      "tags": [
+        "registration",
+        "form",
+        "input-field",
+        "email"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "password_reset_flow",
+      "name": "Password reset flow",
+      "kind": "technique",
+      "description": "A reset flow should work end to end, with clear messages at each step.",
+      "apply": "Request a reset for a test account and follow it through, checking each message and the final login.",
+      "tags": [
+        "password-reset",
+        "login"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "email_formats",
+      "name": "Email formats",
+      "kind": "technique",
+      "description": "Valid email addresses come in more shapes than most validators accept.",
+      "apply": "Try addresses with a plus sign, subdomains, capitals, a long local part and an obviously invalid one.",
+      "tags": [
+        "email",
+        "input-field",
+        "data-type"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "notification_timing",
+      "name": "Notification timing",
+      "kind": "oracle",
+      "description": "Toasts and banners that disappear quickly can hide important information or cover other controls.",
+      "apply": "Trigger each notification and check it can be read in time and doesn't block anything underneath.",
+      "tags": [
+        "gui",
+        "notification",
+        "usability",
+        "time"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "overlay_blocking",
+      "name": "Overlays that block",
+      "kind": "oracle",
+      "description": "Cookie notices, banners and menus can cover controls and make them unusable.",
+      "apply": "With each overlay open, check the controls under it, and check each overlay can be closed.",
+      "tags": [
+        "gui",
+        "dialog",
+        "menu",
+        "usability"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "language_switch",
+      "name": "Language switch",
+      "kind": "technique",
+      "description": "Switching language should translate everything and keep the user's place and data.",
+      "apply": "Change the language mid-task and check labels, messages, formats and entered data.",
+      "tags": [
+        "localization",
+        "i18n",
+        "gui",
+        "state"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "responsive_layout",
+      "name": "Responsive layout",
+      "kind": "technique",
+      "description": "Layouts change at different widths, and controls can overlap or disappear.",
+      "apply": "Resize the window from wide to phone width and check every control stays visible and usable.",
+      "tags": [
+        "gui",
+        "compatibility",
+        "usability"
+      ],
+      "base_weight": 1,
+      "source": "web.json"
+    },
+    {
+      "id": "console_and_network_errors",
+      "name": "Console and network errors",
+      "kind": "oracle",
+      "description": "A page shouldn't throw uncaught script errors, or fail its own requests, while it's used normally. Each one means something on the page didn't work as it was built to, even when the page hides it.",
+      "apply": "Watch the console and network log while using each page, and note errors and failed requests.",
+      "tags": [
+        "gui",
+        "error-handling",
+        "reliability"
+      ],
+      "base_weight": 3,
+      "source": "web.json"
+    },
+    {
+      "id": "client_storage_secrets",
+      "name": "Secrets in browser storage",
+      "kind": "oracle",
+      "description": "Login tokens and personal data shouldn't sit where any script on the page can read them, such as browser storage or the URL: one injected script is then enough to take them.",
+      "apply": "After logging in and using account pages, look at what the browser keeps in storage and in URLs, by name: tokens, emails, account ids.",
+      "tags": [
+        "gui",
+        "security",
+        "privacy",
+        "session"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "third_party_requests",
+      "name": "Requests to third parties",
+      "kind": "oracle",
+      "description": "A page shouldn't send the user's data to, or load its code from, sites the user didn't choose, and a third party that fails shouldn't break the page.",
+      "apply": "Watch the requests each page makes to other origins: what they carry, what code they load, and what happens to the page when they fail.",
+      "tags": [
+        "gui",
+        "security",
+        "privacy",
+        "reliability"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "own_resources_refused",
+      "name": "Own resources refused",
+      "kind": "oracle",
+      "description": "In normal use, a page shouldn't be refused its own resources (401, 403): it points at access rules that don't match what the page needs, or at a user offered what they may not have.",
+      "apply": "On each page, especially account pages, note any refused request to the product itself, and what the user was doing.",
+      "tags": [
+        "gui",
+        "security",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "browser_security_policy",
+      "name": "Browser security policies",
+      "kind": "oracle",
+      "description": "Security policies the browser enforces, such as a Content Security Policy, should be valid: a directive the browser rejects is ignored, and the protection is quietly weaker than written.",
+      "apply": "Read the console on each page for security policy warnings and violations, and note which directive and page.",
+      "tags": [
+        "gui",
+        "security"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "console_reveals_internals",
+      "name": "Internals in the console",
+      "kind": "oracle",
+      "description": "What the browser console shows of an error shouldn't reveal internals an attacker can use: stack traces with source paths, internal addresses, software versions, queries.",
+      "apply": "When a page logs an error, read what it reveals beyond 'something failed'.",
+      "tags": [
+        "gui",
+        "security",
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "web.json"
+    },
+    {
+      "id": "force_every_error",
+      "name": "Force every error message",
+      "kind": "attack",
+      "description": "Every error message the product can show is a path someone wrote and few tested.",
+      "apply": "Find the product's error messages (from docs, validation hints, the UI) and try to trigger each one.",
+      "tags": [
+        "error-handling"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "force_defaults",
+      "name": "Force the defaults",
+      "kind": "attack",
+      "description": "Leaving fields at their default, or clearing a default, runs code paths users rarely take.",
+      "apply": "Submit forms without touching the defaults, then clear each default and submit again.",
+      "tags": [
+        "input-field",
+        "form"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "explore_character_sets",
+      "name": "Explore character sets",
+      "kind": "attack",
+      "description": "Characters outside plain letters and digits trip up storage, search and display.",
+      "apply": "Enter control characters, symbols and characters from other scripts in every text field.",
+      "tags": [
+        "data-type",
+        "text-field",
+        "i18n"
+      ],
+      "base_weight": 1,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "overflow_input_limits",
+      "name": "Overflow input limits",
+      "kind": "attack",
+      "description": "Inputs longer than the field's limit may be cut silently, rejected, or break the page.",
+      "apply": "Type or paste past each field's maximum length and compare what's saved with what you entered.",
+      "tags": [
+        "boundary",
+        "text-field"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "interacting_inputs",
+      "name": "Inputs that interact",
+      "kind": "attack",
+      "description": "Two fields that depend on each other (start and end date, quantity and stock) can be set to disagree.",
+      "apply": "Set related fields to contradict each other, such as an end date before a start date.",
+      "tags": [
+        "consistency",
+        "form",
+        "date-time"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "repeat_inputs",
+      "name": "Repeat the same input",
+      "kind": "attack",
+      "description": "Doing the same thing many times can build up state until something overflows or duplicates.",
+      "apply": "Repeat one action many times in a row, like adding the same item or applying the same filter.",
+      "tags": [
+        "state",
+        "reliability"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "force_different_outputs",
+      "name": "Force different outputs",
+      "kind": "attack",
+      "description": "An input usually has one common result; the rarer results are less tested.",
+      "apply": "For one action, find inputs that give each possible outcome, not just the usual one.",
+      "tags": [
+        "functionality"
+      ],
+      "base_weight": 1,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "invalid_outputs",
+      "name": "Force invalid outputs",
+      "kind": "attack",
+      "description": "Some inputs make the product produce output that shouldn't exist, like a negative total or an impossible date.",
+      "apply": "Look for inputs that would make a shown value impossible, and check the product prevents it.",
+      "tags": [
+        "consistency",
+        "money",
+        "numeric-field"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "output_size_change",
+      "name": "Change output size",
+      "kind": "attack",
+      "description": "Output that grows or shrinks (long names, many results) can break layouts and tables.",
+      "apply": "Make shown content much longer or shorter than usual, and check the page still lays out and updates.",
+      "tags": [
+        "gui",
+        "table",
+        "list-paging"
+      ],
+      "base_weight": 1,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "screen_refresh",
+      "name": "Force a refresh",
+      "kind": "attack",
+      "description": "Views that should update after a change may show stale data until reloaded.",
+      "apply": "Change something, then check every other view that shows it updates without a manual reload.",
+      "tags": [
+        "consistency",
+        "state",
+        "gui"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "stored_data_limits",
+      "name": "Overflow stored data",
+      "kind": "attack",
+      "description": "Stored collections have limits (items in a cart, rows in a list) that may not be enforced.",
+      "apply": "Add more and more items to a collection until something changes, and note how the product reacts.",
+      "tags": [
+        "boundary",
+        "cart",
+        "list-paging"
+      ],
+      "base_weight": 1,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "invalid_calculations",
+      "name": "Invalid calculations",
+      "kind": "attack",
+      "description": "Calculations fail on zero, huge values and values that don't fit the formula.",
+      "apply": "Feed calculated fields values that would divide by zero, overflow or make no sense.",
+      "tags": [
+        "numeric-field",
+        "money",
+        "boundary"
+      ],
+      "base_weight": 1,
+      "source": "whittaker.json"
+    },
+    {
+      "id": "feature_interaction",
+      "name": "Feature interaction",
+      "kind": "attack",
+      "description": "Two features that each work may fail when used together or on the same data.",
+      "apply": "Use two features on the same item one after the other, such as a filter and paging, or a discount and a quantity change.",
+      "tags": [
+        "functionality",
+        "state"
+      ],
+      "base_weight": 2,
+      "source": "whittaker.json"
+    }
+  ]
+}

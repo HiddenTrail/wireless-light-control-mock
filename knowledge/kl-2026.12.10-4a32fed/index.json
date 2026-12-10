@@ -1,0 +1,58 @@
+{
+  "entries": [
+    {
+      "id": "wlcm-help",
+      "doctype": "manual",
+      "products": [
+        "wireless-light-control-mock"
+      ],
+      "kind": "claimed",
+      "tags": [
+        "wireless-light-control-mock",
+        "gui",
+        "navigation",
+        "functionality",
+        "search"
+      ],
+      "pinned": false,
+      "summary": "User help for the app and simulator: first start, tabs, scenes, timers, switches, sensors, clock, manual-control behaviour",
+      "parts": 1
+    },
+    {
+      "id": "wlcm-engine-api",
+      "doctype": "manual",
+      "products": [
+        "wireless-light-control-mock"
+      ],
+      "kind": "claimed",
+      "tags": [
+        "wireless-light-control-mock",
+        "api",
+        "state",
+        "error-handling",
+        "functionality"
+      ],
+      "pinned": false,
+      "summary": "Engine API (window.mock.engine): refs, control hierarchy, scenes, timers, switches, sensors, gallery, clock, export format, error messages",
+      "parts": 1
+    },
+    {
+      "id": "wlcm-testability",
+      "doctype": "other",
+      "products": [
+        "wireless-light-control-mock"
+      ],
+      "kind": "claimed",
+      "tags": [
+        "wireless-light-control-mock",
+        "time",
+        "state",
+        "functionality",
+        "reliability"
+      ],
+      "pinned": false,
+      "summary": "Running the mock as a test target: deterministic clock, seed devices, data-testid hooks, worked examples, known limits and not-implemented list",
+      "parts": 1
+    }
+  ]
+}
