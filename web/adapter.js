@@ -1,5 +1,6 @@
 import { Engine } from './engine/engine.js';
 import { FIXTURES, fixtureView } from './adapter-model.js';
+import { bug } from './bugs.js';
 
 // Same key the main app saves to; the adapter only reads it.
 const KEY = 'wireless-light-control-mock/state';
@@ -39,6 +40,6 @@ function paint() {
 
 // 'storage' fires when another tab (the main app) saves its state.
 window.addEventListener('storage', (e) => {
-  if (e.key === KEY || e.key === null) paint();
+  if (e.key === KEY || e.key === null) setTimeout(paint, bug('bug8') ? 3000 : 0);
 });
 paint();

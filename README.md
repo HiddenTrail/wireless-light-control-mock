@@ -20,7 +20,7 @@ npm test         # engine tests (node:test)
 
 State is kept in `localStorage` and can be exported/imported as JSON from the simulator panel (format `wireless-light-control-mock`, version 2; older versions are rejected). `Reset` returns to the initial devices.
 
-Knowledge documents for test tooling (help, engine API, testability notes) are in `knowledge/<version>/`. They describe the state at the commit named in the version and are not regenerated automatically.
+Knowledge documents for test tooling (help, engine API, light adapter, architecture, testability notes) are in `knowledge/<version>/`. They describe the state at the commit named in the version and are not regenerated automatically.
 
 Feature specs in Gherkin are in [`specs/`](specs/README.md); each scenario names the test that checks it or is marked `@manual`.
 
@@ -70,6 +70,24 @@ Starts Monday 2026-12-07 08:00 (the date matters for date timers). Run/pause at 
 
 ### Light adapter
 `/adapter.html` is a separate page showing a room with two ceiling lights, two spots, two LED strips and a wall light. It reads the main app's saved state and repaints when the main app saves (the `storage` event), so both must be open in the same browser. Fixtures: Ceiling A/B = dev1/dev2, Spot 1/2 = dev3/dev4, LED strip 1/2 = dev5/dev11, Wall light = dev12. A fixture glows in the luminaire's colour and level; an off, unpaired (hatched) or out-of-range fixture is dark. Each fixture has `data-testid="fixture-<id>"` with `data-status` (`on`, `off`, `unpaired`, `unreachable`), `data-lit` and `data-level`. The adapter does not run the clock; time advances in the main tab. State is saved about 0.4 s after a change.
+
+#### Checking the adapter with a remote control (switch)
+The simulator's Xpress switch (`dev7`, 4 buttons) and panel switch (`dev8`, 2 buttons) act as the remote controls. Their buttons do nothing until configured, and the switch must be in the same network as the lights.
+
+1. Open the main app and `/adapter.html` in two tabs of the same browser. In the main app, create a network containing the lights (`dev1`-`dev5`, `dev11`, `dev12`) and the switch you want to use.
+2. In the main app go to the More tab, find the switch's editor and set an action for each button, for example button 1 = luminaire Spot 1, button 2 = all luminaires, button 3 = a scene.
+3. In the simulator panel, find the switch under Devices. Each button has three controls: a press (`1`), a 3 s hold (`1` with one hourglass) and a 5 s hold (`1` with two hourglasses).
+4. Press a button, then look at the adapter tab. Expected:
+   - **Press** on a luminaire, group, all-luminaires or scene button toggles or recalls it: the matching fixtures light up or go dark.
+   - **Hold** dims the target at 10 %/s, so a 3 s hold changes the level by about 30 points. The next hold goes in the opposite direction. The fixture's brightness and its % label change accordingly.
+   - **5 s hold** on any Xpress button turns every luminaire off: all fixtures go dark.
+   - A button set to *Resume automation* removes manual control, so fixtures return to what timers or presence sensors set.
+5. Allow about half a second for the adapter to refresh. For an automated check, read `data-status`, `data-lit` and `data-level` on `[data-testid="fixture-<id>"]`, or call `window.mock.engine.pressSwitch('dev7', 0)` in the main tab.
+
+If a fixture does not react: check that the switch and the light are in the same network, that the light is in range, and that the button has an action other than *none*.
+
+### Seeded bugs
+For bug-finding exercises, known defects can be switched on with a `bugs` URL parameter, for example `/?bugs=bug1` or `/adapter.html?bugs=bug6,bug7`. They are off by default and change nothing without the flag. Ids `bug1`-`bug8`; the engine ones are read from the main app URL and the adapter ones from the adapter URL. The answer key is the comment at the top of `web/bugs.js`; the Light adapter ticket's criteria are the intended way to find them.
 
 ### Test hooks
 `window.mock.engine` is the engine that drives the UI, so automation can call `control`, `recallScene`, `pressSwitch`, `detectMotion`, `setLux`, `advance` and so on. Interactive elements carry stable `data-testid` attributes.

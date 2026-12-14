@@ -1,5 +1,6 @@
 import { FORMAT, VERSION, PROFILES, createInitialState, normalizeState } from './state.js';
 import { trackState, lerpState, profileValue, graphLevel } from './animation.js';
+import { bug } from '../bugs.js';
 import { DAY, dateOf, parseHM, secondOfDay, specSecond, weekday } from './time.js';
 
 // Control hierarchy, highest priority first (Casambi app manual, "Control Hierarchy").
@@ -856,23 +857,23 @@ export class Engine {
     const d = this.device(deviceId);
     const cfg = this._switchConfig(deviceId);
     const net = this._netOf(d);
-    if (!d.inRange) return this._done({ ...result(), unreachable: 1 });
+    if (!d.inRange && !bug('bug5')) return this._done({ ...result(), unreachable: 1 });
     const b = cfg.buttons[index];
     if (!b) throw new Error(`Switch has no button ${index + 1}`);
-    if (d.profile === 'xpress' && holdSeconds >= 5) return this._done(this._applyMany(this.lumsOf(net.id), { on: false }, 'switch'));
+    if (d.profile === 'xpress' && holdSeconds >= 5) return this._done(this._applyMany(this.lumsOf(net.id).slice(0, bug('bug3') ? -1 : undefined), { on: false }, 'switch'));
     const hold = holdSeconds >= 1 && !b.disableDimming;
     const minDim = Math.max(1, b.minDimLevel || 0);
     const dimStep = (cur) => {
       const dir = b.dimDir ?? 1;
-      b.dimDir = -dir;
+      b.dimDir = bug('bug2') ? dir : -dir;
       return clamp(cur + dir * 10 * holdSeconds, minDim, 100);
     };
     let res = result();
     const refOf = { luminaire: b.target && { deviceId: b.target }, group: b.target && { groupId: b.target }, allLuminaires: { all: true } }[b.action];
     if (refOf) {
-      const ds = refOf.all ? this.lumsOf(net.id) : this.targets(refOf);
+      const ds = refOf.all ? this.lumsOf(net.id).filter((x) => !(bug('bug4') && x.profile === 'rgb')) : this.targets(refOf);
       if (hold) res = this._applyMany(ds, { on: true, level: dimStep(Math.max(0, ...ds.map((x) => eff(this._base(x))))) }, 'switch');
-      else res = this._applyMany(ds, { on: b.useToggle ? !ds.some((x) => this._base(x).on) : true }, 'switch');
+      else res = this._applyMany(ds, { on: b.useToggle && !bug('bug1') ? !ds.some((x) => this._base(x).on) : true }, 'switch');
     } else if (b.action === 'scene' && b.target) {
       const run = this.state.runs.find((r) => r.sceneId === b.target && r.key === 'manual');
       if (hold && run) {

@@ -18,4 +18,5 @@ Run the automated tests with `npm test`.
 | state-export-import | yes | persistence, reset |
 | simulator-clock-and-range | advance-to only | simulator panel |
 | light-adapter | yes | live sync between tabs |
+| seeded-bugs | yes | bug8 timing |
 | app-ui | | everything |
