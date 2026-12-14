@@ -37,6 +37,42 @@
       "parts": 1
     },
     {
+      "id": "wlcm-light-adapter",
+      "doctype": "manual",
+      "products": [
+        "wireless-light-control-mock"
+      ],
+      "kind": "claimed",
+      "tags": [
+        "wireless-light-control-mock",
+        "gui",
+        "state",
+        "functionality",
+        "testing"
+      ],
+      "pinned": false,
+      "summary": "Light adapter page (/adapter.html): fixtures wired to luminaires, on/off/unpaired/unreachable statuses, data-testid hooks, how it receives signals, how to check it with a remote control (switch)",
+      "parts": 1
+    },
+    {
+      "id": "wlcm-architecture",
+      "doctype": "other",
+      "products": [
+        "wireless-light-control-mock"
+      ],
+      "kind": "claimed",
+      "tags": [
+        "wireless-light-control-mock",
+        "state",
+        "time",
+        "functionality",
+        "architecture"
+      ],
+      "pinned": false,
+      "summary": "How the system works: parts, data flow from signal to adapter, control hierarchy, devices and networks, persistence, gestures",
+      "parts": 1
+    },
+    {
       "id": "wlcm-testability",
       "doctype": "other",
       "products": [

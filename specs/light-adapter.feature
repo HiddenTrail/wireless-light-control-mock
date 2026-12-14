@@ -41,6 +41,14 @@ Feature: Light adapter
     Then the adapter updates within about half a second
 
   # @manual
+  Scenario: A switch press is visible in the adapter
+    Given dev7 button 1 is set to the luminaire dev3 and dev3 is off
+    When button 1 is pressed in the simulator panel
+    Then the Spot 1 fixture lights up in the adapter
+    When button 1 is pressed again
+    Then the Spot 1 fixture goes dark
+
+  # @manual
   Scenario: No saved state
     Given the main app has never saved state in this browser
     Then the adapter shows all fixtures as unpaired and says no state is saved yet

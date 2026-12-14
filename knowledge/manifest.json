@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "version": "kl-2026.12.10-4a32fed",
-  "contentHash": "fc0dee56d8807aee12bc8617803e3af4600284761da00e53faf45c9f9481d532",
-  "builtAt": "2026-12-10T07:02:04.168Z",
-  "commit": "4a32fed",
+  "version": "kl-2026.12.14-d6ed96d",
+  "contentHash": "bc7a863b54da5a3d7a026ec535dee37d6a2bdb36d0011350b9baf19c54cfa642",
+  "builtAt": "2026-12-14T11:20:28.818Z",
+  "commit": "d6ed96d",
   "products": [
     "wireless-light-control-mock"
   ],
@@ -14,15 +14,15 @@
       "estimatedTokens": 17264
     },
     "index": {
-      "count": 3,
-      "sha256": "59d80477c6e7bb3c0d1e80cd24c58a9645892eb3d47aaefcdfb7ef6201165fbe",
-      "estimatedTokens": 331
+      "count": 5,
+      "sha256": "4e8efd36104e69e745f4bf3de5eb1f4873e63adf52d422e94bcdb54fb6d15c08",
+      "estimatedTokens": 561
     },
     "pages": {
-      "count": 3,
-      "sha256": "42e23b96f724c92ad1fdc7bb08115d4996adb7a880d98051075eb975f34ba7f0",
-      "estimatedTokens": 4285,
-      "parts": 3,
+      "count": 5,
+      "sha256": "2f7809fd2bc5357676662ff4b1efb1774ae33a0d0f5ef87ce2e002c8d92e175b",
+      "estimatedTokens": 7382,
+      "parts": 5,
       "notes": 0
     },
     "templates": {
@@ -42,8 +42,10 @@
     "heuristics/web.json": "3c00cdb987da7b852d16df691297b8f66fe2d2b26cd6847e5060e629b6f44a6a",
     "heuristics/whittaker.json": "c67118fdb6fbcd8a9078fe178c8c224b5e1e9b46f43f9c859eb7ca6e017c6a49",
     "templates/report.md": "28ae56c2ea384ca176d742e88905f166286e9ec6f000820370aa403932c3aba5",
-    "wiki/manual/wlcm-engine-api.md": "e571701a91f8d11cec36191bd025aa3cd2c44e68c0bbad6d5e32643d6bce2d09",
-    "wiki/manual/wlcm-help.md": "da06ad4d87d04d3f4863a71f3dd2e11c7ace32695279f28a5607074b06648d76",
-    "wiki/other/wlcm-testability.md": "f3b93c6f6df5bcf19a7e68dc37acb7e0d6f5cd428447ee31721b94a3885c55e2"
+    "wiki/manual/wlcm-engine-api.md": "98016055b695d00ea86afe8c030bdf3cd0cac470e4f36ff3bf842a79fd1395c2",
+    "wiki/manual/wlcm-help.md": "8f7c977a62d7cc4bc83a7df4876884fbd4e0187878f866105bf472aea15425b1",
+    "wiki/manual/wlcm-light-adapter.md": "b61fb2aa96e041777593a64e854919694da877d56f8fc6f20a46c71cf114cef3",
+    "wiki/other/wlcm-architecture.md": "f7aa566a221fd30918cd48da36021dbaed2cf6d971f0fcb21f2f4895d1b99da7",
+    "wiki/other/wlcm-testability.md": "47bc010ed70469e6ea9471f6c6e0bf07c3a7fd3164cc8e72a89e20fb98c0acfb"
   }
 }
