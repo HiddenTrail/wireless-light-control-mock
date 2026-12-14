@@ -50,12 +50,14 @@ export function createInitialState() {
     luminaire('dev2', 'Ceiling B', 'tw'),
     luminaire('dev3', 'Spot 1', 'dimmer'),
     luminaire('dev4', 'Spot 2', 'dimmer'),
-    luminaire('dev5', 'LED strip', 'rgb'),
+    luminaire('dev5', 'LED strip 1', 'rgb'),
     luminaire('dev6', 'Wall lamp', 'onoff', 'classic'),
     switchDevice('dev7', 'Xpress switch', 'xpress', 4),
     switchDevice('dev8', 'Panel switch', 'panel', 2),
     sensorDevice('dev9', 'Presence sensor', 'presence'),
     sensorDevice('dev10', 'Daylight sensor', 'daylight'),
+    luminaire('dev11', 'LED strip 2', 'rgb'),
+    luminaire('dev12', 'Wall light', 'dimmer'),
   ];
   return { format: FORMAT, version: VERSION, nextId: 1, seq: 0, clock: { t: 8 * 3600 }, devices, networks: [], runs: [] };
 }

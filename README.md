@@ -26,8 +26,8 @@ Feature specs in Gherkin are in [`specs/`](specs/README.md); each scenario names
 
 ## What is implemented
 
-### Devices (10 at start, all unpaired)
-6 luminaires (2 tunable white, 2 dimmer, 1 RGB, 1 on/off), an Xpress switch (4 buttons), a push-button panel (2 buttons), a presence sensor and a daylight sensor. The on/off wall lamp is Classic-only and cannot join an Evolution network. Each device can be set in or out of range: an out-of-range device ignores commands and cannot be paired.
+### Devices (12 at start, all unpaired)
+8 luminaires (2 tunable white, 3 dimmer, 2 RGB, 1 on/off), an Xpress switch (4 buttons), a push-button panel (2 buttons), a presence sensor and a daylight sensor. The on/off wall lamp is Classic-only and cannot join an Evolution network. Each device can be set in or out of range: an out-of-range device ignores commands and cannot be paired.
 
 Luminaire state: `on`, `level` 0-100, `cct` 2700-6500 K (tunable white), `rgb` (RGB), `activeSource`, `activeLevel`. States are normalised to the profile; an on/off device is always 100% when on.
 
@@ -68,6 +68,9 @@ Modes: *presence* (scenes on motion, off after linger time), *presence/absence* 
 ### Simulated clock
 Starts Monday 2026-12-07 08:00 (the date matters for date timers). Run/pause at 1x, 60x, 600x or 3600x, step buttons and "advance to HH:MM". Timers, linger/absence timeouts, manual expiry, fades, animations, circadian values and time-based boundaries follow this clock; events inside one jump fire in time order.
 
+### Light adapter
+`/adapter.html` is a separate page showing a room with two ceiling lights, two spots, two LED strips and a wall light. It reads the main app's saved state and repaints when the main app saves (the `storage` event), so both must be open in the same browser. Fixtures: Ceiling A/B = dev1/dev2, Spot 1/2 = dev3/dev4, LED strip 1/2 = dev5/dev11, Wall light = dev12. A fixture glows in the luminaire's colour and level; an off, unpaired (hatched) or out-of-range fixture is dark. Each fixture has `data-testid="fixture-<id>"` with `data-status` (`on`, `off`, `unpaired`, `unreachable`), `data-lit` and `data-level`. The adapter does not run the clock; time advances in the main tab. State is saved about 0.4 s after a change.
+
 ### Test hooks
 `window.mock.engine` is the engine that drives the UI, so automation can call `control`, `recallScene`, `pressSwitch`, `detectMotion`, `setLux`, `advance` and so on. Interactive elements carry stable `data-testid` attributes.
 
@@ -85,6 +88,7 @@ server.js               static file server for web/
 web/engine/             simulation engine (no DOM): state, engine, animation, colour, time
 web/ui/                 phone UI render + handlers, simulator panel
 web/main.js             app wiring: rendering, gestures, persistence, clock runner
+web/adapter.*           light adapter page (room view of the saved state)
 test/                   engine tests (node:test)
 specs/                  Gherkin feature specs
 knowledge/              knowledge documents (heuristics, pages, index, templates, manifest) for test tooling

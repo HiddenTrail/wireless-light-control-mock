@@ -17,4 +17,5 @@ Run the automated tests with `npm test`.
 | gallery | yes | page editing |
 | state-export-import | yes | persistence, reset |
 | simulator-clock-and-range | advance-to only | simulator panel |
+| light-adapter | yes | live sync between tabs |
 | app-ui | | everything |

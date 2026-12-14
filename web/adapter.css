@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #14151a; color: #d7d9e0; font: 14px system-ui, sans-serif; }
+header { display: flex; align-items: baseline; gap: 16px; padding: 12px 20px; }
+h1 { margin: 0; font-size: 18px; }
+#source { color: #8b8f9c; font-size: 12px; }
+
+.room { position: relative; width: min(960px, 96vw); aspect-ratio: 2 / 1; margin: 0 auto; background: linear-gradient(#23252d 0 14%, #1b1d24 14%); border: 1px solid #2c2f39; border-radius: 6px; overflow: hidden; }
+.room::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: #101116; }
+
+.fx { position: absolute; transform: translate(-50%, -50%); --c: 0 0 0; --k: 0; }
+.fx .glow, .fx .body { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.fx .glow { pointer-events: none; opacity: calc(var(--k) * 0.85); background: radial-gradient(closest-side, rgb(var(--c) / 0.9), rgb(var(--c) / 0) 100%); }
+.fx .body { background: #2b2d35; border: 1px solid #3a3d48; }
+.fx[data-lit='true'] .body { background: rgb(var(--c)); box-shadow: 0 0 12px rgb(var(--c) / 0.8); }
+.fx[data-status='unpaired'] .body, .fx[data-status='unreachable'] .body { background: repeating-linear-gradient(45deg, #2b2d35 0 4px, #1f2026 4px 8px); }
+.fx .label { position: absolute; left: 50%; top: calc(50% + var(--below, 34px)); transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: 12px; }
+.fx .label small { display: block; color: #8b8f9c; }
+.fx[data-lit='true'] .label small { color: #ffe9a8; }
+
+.ceiling { top: 8%; }
+.ceiling .body { width: 84px; height: 84px; border-radius: 50%; }
+.ceiling .glow { width: 360px; height: 360px; }
+#fx-ceiling-1 { left: 22%; }
+#fx-ceiling-2 { left: 78%; }
+
+.spot { top: 8%; --below: 26px; }
+.spot .body { width: 26px; height: 26px; border-radius: 50%; }
+.spot .glow { width: 220px; height: 300px; top: calc(50% + 130px); border-radius: 50%; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+#fx-spot-1 { left: 38%; }
+#fx-spot-2 { left: 62%; }
+
+.strip { top: 74%; --below: 22px; }
+.strip .body { width: 300px; height: 8px; border-radius: 4px; }
+.strip .glow { width: 360px; height: 90px; }
+#fx-strip-1 { left: 24%; }
+#fx-strip-2 { left: 76%; }
+
+.wall { left: 50%; top: 46%; --below: 40px; }
+.wall .body { width: 44px; height: 64px; border-radius: 22px 22px 6px 6px; }
+.wall .glow { width: 260px; height: 260px; }
